@@ -113,49 +113,49 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| HERO-01 | — | Pending |
-| HERO-02 | — | Pending |
-| HERO-03 | — | Pending |
-| HERO-04 | — | Pending |
-| HERO-05 | — | Pending |
-| NAV-01 | — | Pending |
-| NAV-02 | — | Pending |
-| NAV-03 | — | Pending |
-| SCROLL-01 | — | Pending |
-| SCROLL-02 | — | Pending |
-| SCROLL-03 | — | Pending |
-| SCROLL-04 | — | Pending |
-| SCROLL-05 | — | Pending |
-| BIO-01 | — | Pending |
-| BIO-02 | — | Pending |
-| BIO-03 | — | Pending |
-| MUSIC-01 | — | Pending |
-| MUSIC-02 | — | Pending |
-| MUSIC-03 | — | Pending |
-| GIGS-01 | — | Pending |
-| GIGS-02 | — | Pending |
-| GIGS-03 | — | Pending |
-| CONTACT-01 | — | Pending |
-| CONTACT-02 | — | Pending |
-| LANG-01 | — | Pending |
-| LANG-02 | — | Pending |
-| LANG-03 | — | Pending |
-| LANG-04 | — | Pending |
-| SOCIAL-01 | — | Pending |
-| IMG-01 | — | Pending |
-| IMG-02 | — | Pending |
-| IMG-03 | — | Pending |
-| IMG-04 | — | Pending |
-| DEPLOY-01 | — | Pending |
-| DEPLOY-02 | — | Pending |
-| DEPLOY-03 | — | Pending |
-| DEPLOY-04 | — | Pending |
+| HERO-01 | Phase 1 | Pending |
+| HERO-02 | Phase 1 | Pending |
+| HERO-03 | Phase 1 | Pending |
+| HERO-04 | Phase 1 | Pending |
+| HERO-05 | Phase 1 | Pending |
+| NAV-01 | Phase 1 | Pending |
+| NAV-02 | Phase 1 | Pending |
+| NAV-03 | Phase 1 | Pending |
+| SCROLL-01 | Phase 1 | Pending |
+| SCROLL-04 | Phase 1 | Pending |
+| SCROLL-05 | Phase 1 | Pending |
+| BIO-01 | Phase 2 | Pending |
+| BIO-02 | Phase 2 | Pending |
+| BIO-03 | Phase 2 | Pending |
+| CONTACT-01 | Phase 2 | Pending |
+| CONTACT-02 | Phase 2 | Pending |
+| LANG-01 | Phase 2 | Pending |
+| LANG-02 | Phase 2 | Pending |
+| LANG-03 | Phase 2 | Pending |
+| LANG-04 | Phase 2 | Pending |
+| SOCIAL-01 | Phase 2 | Pending |
+| IMG-01 | Phase 2 | Pending |
+| IMG-02 | Phase 2 | Pending |
+| IMG-03 | Phase 2 | Pending |
+| MUSIC-01 | Phase 3 | Pending |
+| MUSIC-02 | Phase 3 | Pending |
+| MUSIC-03 | Phase 3 | Pending |
+| GIGS-01 | Phase 4 | Pending |
+| GIGS-02 | Phase 4 | Pending |
+| GIGS-03 | Phase 4 | Pending |
+| SCROLL-02 | Phase 4 | Pending |
+| SCROLL-03 | Phase 4 | Pending |
+| IMG-04 | Phase 4 | Pending |
+| DEPLOY-01 | Phase 4 | Pending |
+| DEPLOY-02 | Phase 4 | Pending |
+| DEPLOY-03 | Phase 4 | Pending |
+| DEPLOY-04 | Phase 4 | Pending |
 
 **Coverage:**
 - v1 requirements: 37 total
-- Mapped to phases: 0
-- Unmapped: 37
+- Mapped to phases: 37
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-02-05*
-*Last updated: 2026-02-05 after initial definition*
+*Last updated: 2026-02-05 after roadmap creation*
