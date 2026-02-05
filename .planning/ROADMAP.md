@@ -26,10 +26,13 @@ The Fotosken band website delivers in 4 phases: Foundation establishes the seman
   3. Visitor can click navigation links and smoothly scroll to any section with keyboard or mouse
   4. Active section highlights in navigation as visitor scrolls through the page
   5. Mobile users see navigation that works on small screens without viewport cutoff issues
-**Plans**: TBD
+**Plans**: 4 plans
 
 Plans:
-- [ ] TBD
+- [ ] 01-01-PLAN.md — Astro + Tailwind 4 setup with WCAG-validated dark theme
+- [ ] 01-02-PLAN.md — Hero section, sticky navigation, and section structure
+- [ ] 01-03-PLAN.md — Smooth scroll with Lenis and active section highlighting
+- [ ] 01-04-PLAN.md — Human verification of Phase 1 success criteria
 
 ### Phase 2: Content Integration & Bilingual Setup
 **Goal**: Visitors read band story, see member profiles, and switch between Swedish and English throughout the site
@@ -84,7 +87,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation & Layout | 0/TBD | Not started | - |
+| 1. Foundation & Layout | 0/4 | Ready to execute | - |
 | 2. Content Integration & Bilingual Setup | 0/TBD | Not started | - |
 | 3. Music Integration | 0/TBD | Not started | - |
 | 4. Polish, Performance & Deployment | 0/TBD | Not started | - |
