@@ -10,29 +10,29 @@ See: .planning/PROJECT.md (updated 2026-02-05)
 ## Current Position
 
 Phase: 2 of 4 (Content Integration & Bilingual Setup)
-Plan: 1 of TBD in current phase
+Plan: 2 of 5 in current phase
 Status: In progress
-Last activity: 2026-02-06 — Completed 02-01-PLAN.md
+Last activity: 2026-02-06 — Completed 02-02-PLAN.md
 
-Progress: [███░░░░░░░] 29%
+Progress: [████░░░░░░] 33%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 5
+- Total plans completed: 6
 - Average duration: 2.2 min
-- Total execution time: 0.18 hours
+- Total execution time: 0.21 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01 Foundation & Layout | 4 | 10 min | 2.5 min |
-| 02 Content Integration & Bilingual Setup | 1 | 1 min | 1.0 min |
+| 02 Content Integration & Bilingual Setup | 2 | 3 min | 1.5 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-02 (2min), 01-03 (2min), 01-04 (1min), 02-01 (1min)
-- Trend: Maintaining velocity in Phase 2
+- Last 5 plans: 01-03 (2min), 01-04 (1min), 02-01 (1min), 02-02 (2min)
+- Trend: Consistent sub-3min execution
 
 *Updated after each plan completion*
 
@@ -62,6 +62,11 @@ Recent decisions affecting current work:
 - **NEW (02-01):** Replaced neon magenta accent (hue 320) with purple-violet (hue 280) to match band photo
 - **NEW (02-01):** Added gold accent tokens (hue 85) as complementary color from duotone palette
 - **NEW (02-01):** Band photo kept as PNG - Astro Image component handles format conversion at build time
+- **NEW (02-02):** Nanostores persistentAtom for language state with localStorage and cross-tab sync
+- **NEW (02-02):** Client-side translation helper (t() function) instead of Astro's built-in i18n routing
+- **NEW (02-02):** Content Collections use Astro 5 glob loader with JSON pattern
+- **NEW (02-02):** Bio text stored as array of paragraphs for flexible rendering
+- **NEW (02-02):** Member instruments defined bilingually at data layer (instrument.sv / instrument.en)
 
 ### Pending Todos
 
@@ -85,6 +90,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-02-06T14:49:43Z
-Stopped at: Completed 02-01-PLAN.md
+Last session: 2026-02-06T14:51:35Z
+Stopped at: Completed 02-02-PLAN.md
 Resume file: None
