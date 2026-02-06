@@ -1,0 +1,44 @@
+{
+  "members": [
+    {
+      "name": "Elias Rimsen",
+      "instrument": {
+        "sv": "Sång & gitarr",
+        "en": "Vocals & guitar"
+      },
+      "order": 1
+    },
+    {
+      "name": "Ebba Hedin",
+      "instrument": {
+        "sv": "Bas",
+        "en": "Bass"
+      },
+      "order": 2
+    },
+    {
+      "name": "Ludde K",
+      "instrument": {
+        "sv": "Trummor",
+        "en": "Drums"
+      },
+      "order": 3
+    },
+    {
+      "name": "Elis Strand",
+      "instrument": {
+        "sv": "Gitarr",
+        "en": "Guitar"
+      },
+      "order": 4
+    },
+    {
+      "name": "Einar Lundström",
+      "instrument": {
+        "sv": "Keyboard",
+        "en": "Keyboards"
+      },
+      "order": 5
+    }
+  ]
+}
