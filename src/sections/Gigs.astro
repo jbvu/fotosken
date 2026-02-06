@@ -1,0 +1,71 @@
+---
+// Gigs Section - Upcoming concerts and past shows
+---
+
+<section id="gigs" class="section">
+  <div class="section-container">
+    <h2 class="section-title">Gigs</h2>
+    <div class="section-content">
+      <p>
+        Fotosken spelar regelbundet på klubbar och festivaler runt om i Stockholm och Sverige.
+        Våra liveframträdanden är kända för sin energi och närvaro, där vi skapar en direkt
+        kontakt med publiken.
+      </p>
+      <p>
+        Håll utkik efter kommande spelningar nedan. Vi uppdaterar kontinuerligt med nya datum
+        och platser. Följ oss på sociala medier för senaste nytt om turnéer och specialgig.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .section {
+    min-height: 60vh;
+    padding: var(--space-16) var(--space-6);
+    background: var(--color-background);
+  }
+
+  .section-container {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 5vw, 3rem);
+    color: var(--color-text);
+    margin-bottom: var(--space-8);
+    text-align: center;
+  }
+
+  .section-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .section-content p {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-secondary);
+    line-height: var(--line-height-relaxed);
+  }
+
+  /* Mobile adjustments */
+  @media (max-width: 640px) {
+    .section {
+      padding: var(--space-12) var(--space-4);
+    }
+
+    .section-title {
+      margin-bottom: var(--space-6);
+    }
+
+    .section-content {
+      gap: var(--space-4);
+    }
+
+    .section-content p {
+      font-size: var(--font-size-base);
+    }
+  }
+</style>

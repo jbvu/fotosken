@@ -1,12 +1,20 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../sections/Hero.astro';
+import Bio from '../sections/Bio.astro';
+import Music from '../sections/Music.astro';
+import Gigs from '../sections/Gigs.astro';
+import Contact from '../sections/Contact.astro';
 ---
 
-<BaseLayout title="Fotosken">
+<BaseLayout title="Fotosken - Svensk Indie Rock från Stockholm">
+  <Nav />
   <main>
-    <section style="min-height: 100vh; display: flex; align-items: center; justify-content: center; flex-direction: column;">
-      <h1 style="font-size: var(--font-size-5xl); margin-bottom: var(--space-4);">Fotosken</h1>
-      <p style="color: var(--color-text-secondary); font-size: var(--font-size-lg);">Dark theme design system active</p>
-    </section>
+    <Hero />
+    <Bio />
+    <Music />
+    <Gigs />
+    <Contact />
   </main>
 </BaseLayout>

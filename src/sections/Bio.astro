@@ -1,0 +1,72 @@
+---
+// Bio Section - Band biography and background
+---
+
+<section id="bio" class="section">
+  <div class="section-container">
+    <h2 class="section-title">Bio</h2>
+    <div class="section-content">
+      <p>
+        Fotosken är ett svenskt indierockband från Stockholm som blandar melodisk gitarrmusik
+        med energiska liveframträdanden. Bandet bildades 2020 och har sedan dess utvecklat
+        en unik sound som kombinerar klassisk svensk rock med moderna indieelement.
+      </p>
+      <p>
+        Med influenser från både svensk och internationell rockhistoria skapar Fotosken musik
+        som känns både bekant och nyskapande. Bandet består av passionerade musiker som delar
+        en kärlek för livemusik och genuint skapande.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .section {
+    min-height: 60vh;
+    padding: var(--space-16) var(--space-6);
+    background: var(--color-background);
+  }
+
+  .section-container {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 5vw, 3rem);
+    color: var(--color-text);
+    margin-bottom: var(--space-8);
+    text-align: center;
+  }
+
+  .section-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .section-content p {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-secondary);
+    line-height: var(--line-height-relaxed);
+  }
+
+  /* Mobile adjustments */
+  @media (max-width: 640px) {
+    .section {
+      padding: var(--space-12) var(--space-4);
+    }
+
+    .section-title {
+      margin-bottom: var(--space-6);
+    }
+
+    .section-content {
+      gap: var(--space-4);
+    }
+
+    .section-content p {
+      font-size: var(--font-size-base);
+    }
+  }
+</style>
