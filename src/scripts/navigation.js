@@ -30,4 +30,29 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Observe all sections with IDs
   sections.forEach(section => observer.observe(section));
+
+  // Focus management for keyboard navigation (WCAG SCROLL-05)
+  // After clicking a navigation link, focus should move to the target section
+  navLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const targetId = link.getAttribute('data-nav-link');
+      const targetSection = document.getElementById(targetId);
+
+      if (targetSection) {
+        // Scroll to the target section
+        targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+        // Set tabindex to make section focusable, then focus it
+        targetSection.setAttribute('tabindex', '-1');
+        setTimeout(() => {
+          targetSection.focus();
+          // Remove tabindex after a brief delay to avoid polluting tab order
+          setTimeout(() => {
+            targetSection.removeAttribute('tabindex');
+          }, 100);
+        }, 500);
+      }
+    });
+  });
 });
