@@ -45,10 +45,14 @@ Plans:
   4. All band photos load quickly (under 3 seconds on 4G) with optimized WebP format and responsive sizing
   5. Visitor can contact the band via visible email or contact form
   6. Visitor can click social media links to Instagram and Spotify
-**Plans**: TBD
+**Plans**: 5 plans
 
 Plans:
-- [ ] TBD
+- [ ] 02-01-PLAN.md — Band photo asset and color palette evolution (purple/gold)
+- [ ] 02-02-PLAN.md — Language store, translations, and Content Collections
+- [ ] 02-03-PLAN.md — Hero background and bilingual navigation with language switcher
+- [ ] 02-04-PLAN.md — Bio section, member cards, and contact with social links
+- [ ] 02-05-PLAN.md — Human verification of Phase 2 success criteria
 
 ### Phase 3: Music Integration
 **Goal**: Visitors play Fotosken's music directly on the site without performance degradation
@@ -88,6 +92,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation & Layout | 4/4 | ✓ Complete | 2026-02-06 |
-| 2. Content Integration & Bilingual Setup | 0/TBD | Not started | - |
+| 2. Content Integration & Bilingual Setup | 0/5 | Not started | - |
 | 3. Music Integration | 0/TBD | Not started | - |
 | 4. Polish, Performance & Deployment | 0/TBD | Not started | - |
