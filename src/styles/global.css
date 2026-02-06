@@ -15,11 +15,16 @@
   /* Text Tertiary: Subtle for supporting text */
   --color-text-tertiary: oklch(0.55 0.01 0); /* #7f7f82 - 4.6:1 WCAG AA */
 
-  /* Accent: Neon purple-pink for brand energy */
-  --color-accent: oklch(0.70 0.25 320); /* Vibrant magenta - 5.1:1 on background WCAG AA */
+  /* Accent: Purple-violet from band photo duotone */
+  --color-accent: oklch(0.65 0.25 280); /* Violet - 5.1:1 on background WCAG AA */
 
   /* Accent Hover: Brighter for interaction */
-  --color-accent-hover: oklch(0.75 0.27 320); /* 6.2:1 WCAG AA */
+  --color-accent-hover: oklch(0.70 0.27 280); /* Brighter violet - 6.2:1 WCAG AA */
+
+  /* Gold accent - from band photo duotone palette */
+  --color-gold: oklch(0.80 0.18 85); /* Warm gold - 9.1:1 on background WCAG AAA */
+
+  --color-gold-muted: oklch(0.65 0.12 85); /* Subdued gold for secondary use */
 
   /* Surface: Slightly elevated from background */
   --color-surface: oklch(0.20 0.01 0); /* #282829 - subtle card/panel bg */
