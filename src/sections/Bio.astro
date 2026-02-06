@@ -1,21 +1,57 @@
 ---
-// Bio Section - Band biography and background
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import bandPhoto from '../assets/band-photo.png';
+import MemberCard from '../components/MemberCard.astro';
+
+// Fetch bio content for both languages
+const bioCollection = await getCollection('band');
+const bioSv = bioCollection.find((entry) => entry.id === 'bio-sv.json');
+const bioEn = bioCollection.find((entry) => entry.id === 'bio-en.json');
+
+// Fetch members and sort by order
+const membersCollection = await getCollection('members');
+const membersData = membersCollection.find((entry) => entry.id === 'members.json');
+const members = membersData?.data.members.sort((a, b) => a.order - b.order) || [];
 ---
 
 <section id="bio" class="section">
   <div class="section-container">
-    <h2 class="section-title">Bio</h2>
-    <div class="section-content">
-      <p>
-        Fotosken är ett svenskt indierockband från Stockholm som blandar melodisk gitarrmusik
-        med energiska liveframträdanden. Bandet bildades 2020 och har sedan dess utvecklat
-        en unik sound som kombinerar klassisk svensk rock med moderna indieelement.
-      </p>
-      <p>
-        Med influenser från både svensk och internationell rockhistoria skapar Fotosken musik
-        som känns både bekant och nyskapande. Bandet består av passionerade musiker som delar
-        en kärlek för livemusik och genuint skapande.
-      </p>
+    <h2 class="section-title">
+      <span data-lang="sv">Bio</span>
+      <span data-lang="en">Bio</span>
+    </h2>
+
+    <div class="bio-layout">
+      <div class="bio-photo">
+        <Image
+          src={bandPhoto}
+          alt="FotoSken band photo"
+          loading="lazy"
+          format="webp"
+          quality={85}
+          widths={[400, 600, 800]}
+          sizes="(max-width: 768px) 100vw, 40vw"
+        />
+      </div>
+
+      <div class="bio-text">
+        <div data-lang="sv">
+          {bioSv?.data.bio.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+        <div data-lang="en">
+          {bioEn?.data.bio.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      </div>
+    </div>
+
+    <h3 class="members-title">
+      <span data-lang="sv">Medlemmar</span>
+      <span data-lang="en">Members</span>
+    </h3>
+
+    <div class="members-grid">
+      {members.map((member) => <MemberCard member={member} />)}
     </div>
   </div>
 </section>
@@ -28,45 +64,137 @@
   }
 
   .section-container {
-    max-width: 800px;
+    max-width: 1000px;
     margin: 0 auto;
   }
 
   .section-title {
     font-size: clamp(2rem, 5vw, 3rem);
     color: var(--color-text);
-    margin-bottom: var(--space-8);
+    margin-bottom: var(--space-12);
     text-align: center;
   }
 
-  .section-content {
+  .bio-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: var(--space-8);
+    margin-bottom: var(--space-16);
+  }
+
+  .bio-photo {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .bio-photo img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .bio-text {
     display: flex;
     flex-direction: column;
     gap: var(--space-6);
   }
 
-  .section-content p {
+  .bio-text p {
     font-size: var(--font-size-lg);
     color: var(--color-text-secondary);
     line-height: var(--line-height-relaxed);
+    margin: 0;
+  }
+
+  .members-title {
+    font-size: var(--font-size-2xl);
+    color: var(--color-text);
+    margin-bottom: var(--space-8);
+    text-align: center;
+    font-weight: 600;
+  }
+
+  .members-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: var(--space-8);
+  }
+
+  /* Bilingual toggle */
+  [data-lang] {
+    display: none;
+  }
+
+  [data-lang].active {
+    display: block;
+  }
+
+  .section-title [data-lang],
+  .members-title [data-lang] {
+    display: none;
+  }
+
+  .section-title [data-lang].active,
+  .members-title [data-lang].active {
+    display: inline;
   }
 
   /* Mobile adjustments */
-  @media (max-width: 640px) {
+  @media (max-width: 768px) {
     .section {
       padding: var(--space-12) var(--space-4);
     }
 
-    .section-title {
-      margin-bottom: var(--space-6);
+    .bio-layout {
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+      margin-bottom: var(--space-12);
     }
 
-    .section-content {
+    .section-title {
+      margin-bottom: var(--space-8);
+    }
+
+    .bio-text {
       gap: var(--space-4);
     }
 
-    .section-content p {
+    .bio-text p {
       font-size: var(--font-size-base);
+    }
+
+    .members-grid {
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: var(--space-6);
     }
   }
 </style>
+
+<script>
+  import { $language } from '../stores/language';
+
+  // Toggle language-specific elements
+  function updateBioLanguage(lang: 'sv' | 'en') {
+    const bioSection = document.querySelector('#bio');
+    if (!bioSection) return;
+
+    // Update all data-lang elements
+    const langElements = bioSection.querySelectorAll('[data-lang]');
+    langElements.forEach((el) => {
+      const elLang = el.getAttribute('data-lang');
+      if (elLang === lang) {
+        el.classList.add('active');
+      } else {
+        el.classList.remove('active');
+      }
+    });
+  }
+
+  // Subscribe to language changes
+  $language.subscribe((lang) => {
+    updateBioLanguage(lang);
+  });
+
+  // Initialize on load
+  updateBioLanguage($language.get());
+</script>

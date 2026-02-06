@@ -1,0 +1,86 @@
+---
+interface Props {
+  member: {
+    name: string;
+    instrument: {
+      sv: string;
+      en: string;
+    };
+    order: number;
+  };
+}
+
+const { member } = Astro.props;
+
+// Generate initials from name (first letter of first name and last name)
+const initials = member.name
+  .split(' ')
+  .map((part) => part[0])
+  .join('')
+  .toUpperCase();
+---
+
+<div class="member-card">
+  <div class="member-avatar">
+    {initials}
+  </div>
+  <div class="member-info">
+    <h3 class="member-name">{member.name}</h3>
+    <p class="member-instrument">
+      <span data-lang="sv">{member.instrument.sv}</span>
+      <span data-lang="en">{member.instrument.en}</span>
+    </p>
+  </div>
+</div>
+
+<style>
+  .member-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+    text-align: center;
+  }
+
+  .member-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-gold) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .member-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .member-name {
+    font-size: var(--font-size-base);
+    color: var(--color-text);
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .member-instrument {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    margin: 0;
+  }
+
+  /* Bilingual toggle */
+  .member-instrument span {
+    display: none;
+  }
+
+  .member-instrument span[data-lang].active {
+    display: inline;
+  }
+</style>
