@@ -1,0 +1,84 @@
+---
+// Hero Section - Full viewport landing with band name and tagline
+---
+
+<section id="hero" class="hero">
+  <div class="hero-content">
+    <h1 class="hero-title">Fotosken</h1>
+    <p class="hero-tagline">
+      Svensk Indie Rock från Stockholm
+    </p>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;      /* Fallback for older browsers */
+    min-height: 100svh;     /* Small viewport height - prevents mobile cutoff */
+    background: var(--color-background);
+    padding: var(--space-6);
+    overflow: hidden;
+  }
+
+  /* Subtle gradient background for depth */
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      circle at 50% 50%,
+      oklch(0.20 0.05 320 / 0.3) 0%,
+      transparent 60%
+    );
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 1200px;
+    width: 100%;
+  }
+
+  .hero-title {
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 700;
+    line-height: var(--line-height-tight);
+    color: var(--color-text);
+    margin-bottom: var(--space-6);
+    letter-spacing: -0.02em;
+  }
+
+  .hero-tagline {
+    font-size: clamp(1.125rem, 3vw, 1.5rem);
+    color: var(--color-text-secondary);
+    line-height: var(--line-height-normal);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 640px) {
+    .hero {
+      padding: var(--space-4);
+    }
+
+    .hero-title {
+      margin-bottom: var(--space-4);
+    }
+  }
+
+  /* Respect motion preferences */
+  @media (prefers-reduced-motion: reduce) {
+    .hero,
+    .hero * {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
