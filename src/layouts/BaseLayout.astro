@@ -8,7 +8,7 @@ const { title, description = 'Fotosken - Dark rock band from Sweden' } = Astro.p
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="sv">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -32,4 +32,10 @@ const { title, description = 'Fotosken - Dark rock band from Sweden' } = Astro.p
 <script>
   import '../scripts/lenis.js';
   import '../scripts/navigation.js';
+  import { $language } from '../stores/language';
+
+  // Update HTML lang attribute dynamically
+  $language.subscribe((lang) => {
+    document.documentElement.lang = lang;
+  });
 </script>
