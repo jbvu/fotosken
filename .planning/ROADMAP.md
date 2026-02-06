@@ -9,7 +9,7 @@ The Fotosken band website delivers in 4 phases: Foundation establishes the seman
 **Phase Numbering:**
 - Integer phases (1, 2, 3, 4): Planned milestone work
 
-- [ ] **Phase 1: Foundation & Layout** - Semantic structure, dark theme, responsive navigation
+- [x] **Phase 1: Foundation & Layout** - Semantic structure, dark theme, responsive navigation
 - [ ] **Phase 2: Content Integration & Bilingual Setup** - Images, bio, members, contact, language system
 - [ ] **Phase 3: Music Integration** - Performant Spotify embeds with lazy loading
 - [ ] **Phase 4: Polish, Performance & Deployment** - Gigs, animations, deployment to fotosken.se
@@ -29,10 +29,10 @@ The Fotosken band website delivers in 4 phases: Foundation establishes the seman
 **Plans**: 4 plans
 
 Plans:
-- [ ] 01-01-PLAN.md — Astro + Tailwind 4 setup with WCAG-validated dark theme
-- [ ] 01-02-PLAN.md — Hero section, sticky navigation, and section structure
-- [ ] 01-03-PLAN.md — Smooth scroll with Lenis and active section highlighting
-- [ ] 01-04-PLAN.md — Human verification of Phase 1 success criteria
+- [x] 01-01-PLAN.md — Astro + Tailwind 4 setup with WCAG-validated dark theme
+- [x] 01-02-PLAN.md — Hero section, sticky navigation, and section structure
+- [x] 01-03-PLAN.md — Smooth scroll with Lenis and active section highlighting
+- [x] 01-04-PLAN.md — Human verification of Phase 1 success criteria
 
 ### Phase 2: Content Integration & Bilingual Setup
 **Goal**: Visitors read band story, see member profiles, and switch between Swedish and English throughout the site
@@ -87,7 +87,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation & Layout | 0/4 | Ready to execute | - |
+| 1. Foundation & Layout | 4/4 | ✓ Complete | 2026-02-06 |
 | 2. Content Integration & Bilingual Setup | 0/TBD | Not started | - |
 | 3. Music Integration | 0/TBD | Not started | - |
 | 4. Polish, Performance & Deployment | 0/TBD | Not started | - |
