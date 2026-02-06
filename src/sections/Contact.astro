@@ -1,19 +1,60 @@
 ---
-// Contact Section - Booking and social media links
+// Contact Section - Email and social media links
 ---
 
 <section id="contact" class="section">
   <div class="section-container">
-    <h2 class="section-title">Contact</h2>
+    <h2 class="section-title">
+      <span data-lang="sv">Kontakt</span>
+      <span data-lang="en">Contact</span>
+    </h2>
+
     <div class="section-content">
-      <p>
-        För bokningar, samarbeten eller allmänna frågor är du varmt välkommen att höra av dig.
-        Vi svarar på förfrågningar så snart som möjligt och ser fram emot att höra från dig.
+      <p class="intro">
+        <span data-lang="sv">
+          För bokningar och samarbeten, hör gärna av dig via e-post. Vi återkommer så snart som möjligt.
+        </span>
+        <span data-lang="en">
+          For bookings and collaborations, feel free to reach out via email. We'll get back to you as soon as possible.
+        </span>
       </p>
-      <p>
-        Du kan också följa oss på sociala medier för uppdateringar om nya låtar, spelningar
-        och allt som händer i Fotosken-världen. Vi finns på Instagram, Facebook och Spotify.
-      </p>
+
+      <a href="mailto:info@fotosken.se" class="contact-email">
+        info@fotosken.se
+      </a>
+
+      <div class="social-links">
+        <a
+          href="https://instagram.com/fotoskenband"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-link"
+          aria-label="Instagram"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          <span>Instagram</span>
+        </a>
+
+        <a
+          href="https://open.spotify.com/artist/fotosken"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-link"
+          aria-label="Spotify"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M8 14.5c1.5-1 4-1 5.5 0"></path>
+            <path d="M7 11.5c2-1 5-1 7 0"></path>
+            <path d="M9 8.5c1.5-.5 3.5-.5 5 0"></path>
+          </svg>
+          <span>Spotify</span>
+        </a>
+      </div>
     </div>
   </div>
 </section>
@@ -26,7 +67,7 @@
   }
 
   .section-container {
-    max-width: 800px;
+    max-width: 600px;
     margin: 0 auto;
   }
 
@@ -40,13 +81,76 @@
   .section-content {
     display: flex;
     flex-direction: column;
-    gap: var(--space-6);
+    align-items: center;
+    gap: var(--space-8);
   }
 
-  .section-content p {
+  .intro {
     font-size: var(--font-size-lg);
     color: var(--color-text-secondary);
     line-height: var(--line-height-relaxed);
+    text-align: center;
+    margin: 0;
+  }
+
+  .contact-email {
+    display: inline-block;
+    font-size: var(--font-size-2xl);
+    font-weight: 600;
+    color: var(--color-gold);
+    border: 1px solid var(--color-gold);
+    border-radius: var(--radius-md);
+    padding: var(--space-4) var(--space-8);
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+
+  .contact-email:hover {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+    transform: translateY(-2px);
+  }
+
+  .social-links {
+    display: flex;
+    gap: var(--space-6);
+    margin-top: var(--space-4);
+  }
+
+  .social-link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    font-size: var(--font-size-base);
+    transition: color 0.2s ease;
+  }
+
+  .social-link:hover {
+    color: var(--color-accent);
+  }
+
+  .social-link svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  /* Bilingual toggle */
+  [data-lang] {
+    display: none;
+  }
+
+  [data-lang].active {
+    display: inline;
+  }
+
+  .section-title [data-lang] {
+    display: none;
+  }
+
+  .section-title [data-lang].active {
+    display: inline;
   }
 
   /* Mobile adjustments */
@@ -60,11 +164,50 @@
     }
 
     .section-content {
-      gap: var(--space-4);
+      gap: var(--space-6);
     }
 
-    .section-content p {
+    .intro {
       font-size: var(--font-size-base);
+    }
+
+    .contact-email {
+      font-size: var(--font-size-xl);
+      padding: var(--space-3) var(--space-6);
+    }
+
+    .social-links {
+      flex-direction: column;
+      align-items: center;
     }
   }
 </style>
+
+<script>
+  import { $language } from '../stores/language';
+
+  // Toggle language-specific elements
+  function updateContactLanguage(lang: 'sv' | 'en') {
+    const contactSection = document.querySelector('#contact');
+    if (!contactSection) return;
+
+    // Update all data-lang elements
+    const langElements = contactSection.querySelectorAll('[data-lang]');
+    langElements.forEach((el) => {
+      const elLang = el.getAttribute('data-lang');
+      if (elLang === lang) {
+        el.classList.add('active');
+      } else {
+        el.classList.remove('active');
+      }
+    });
+  }
+
+  // Subscribe to language changes
+  $language.subscribe((lang) => {
+    updateContactLanguage(lang);
+  });
+
+  // Initialize on load
+  updateContactLanguage($language.get());
+</script>
