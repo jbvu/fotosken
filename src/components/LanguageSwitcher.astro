@@ -1,0 +1,92 @@
+---
+// Language Switcher - Toggle between Swedish and English
+---
+
+<button
+  id="language-toggle"
+  type="button"
+  aria-label="Switch language"
+  class="language-toggle"
+>
+  <span data-lang="sv">English</span>
+  <span data-lang="en">Svenska</span>
+</button>
+
+<script>
+  import { $language } from '../stores/language';
+
+  const button = document.getElementById('language-toggle');
+
+  const updateButton = (lang: string) => {
+    button?.querySelectorAll('[data-lang]').forEach((el) => {
+      if (el instanceof HTMLElement) {
+        el.style.display = el.dataset.lang === lang ? 'inline' : 'none';
+      }
+    });
+  };
+
+  // Initialize display state
+  updateButton($language.get());
+
+  // Subscribe to language changes
+  $language.subscribe(updateButton);
+
+  // Toggle language on click with scroll preservation
+  button?.addEventListener('click', () => {
+    const currentScroll = window.scrollY;
+    const newLang = $language.get() === 'sv' ? 'en' : 'sv';
+
+    $language.set(newLang);
+
+    // Restore scroll position after language change
+    requestAnimationFrame(() => {
+      window.scrollTo(0, currentScroll);
+    });
+  });
+</script>
+
+<style>
+  .language-toggle {
+    background: transparent;
+    border: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
+    padding: var(--space-3) var(--space-4);
+    font-size: var(--font-size-xs);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: color var(--transition-base) var(--ease-out),
+                border-color var(--transition-base) var(--ease-out);
+    min-height: 44px; /* Touch-friendly */
+    min-width: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .language-toggle:hover {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+
+  .language-toggle:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  /* Mobile adjustments */
+  @media (max-width: 640px) {
+    .language-toggle {
+      padding: var(--space-2) var(--space-3);
+    }
+  }
+
+  /* Respect motion preferences */
+  @media (prefers-reduced-motion: reduce) {
+    .language-toggle {
+      transition: none;
+    }
+  }
+</style>

@@ -1,28 +1,63 @@
 ---
 // Navigation Component - Sticky header with section anchor links
+import LanguageSwitcher from './LanguageSwitcher.astro';
 ---
 
 <nav class="nav">
   <div class="nav-container">
     <ul class="nav-list">
       <li class="nav-item">
-        <a href="#hero" class="nav-link" data-nav-link="hero">Home</a>
+        <a href="#hero" class="nav-link" data-nav-link="hero">
+          <span data-lang="sv">Hem</span>
+          <span data-lang="en">Home</span>
+        </a>
       </li>
       <li class="nav-item">
-        <a href="#bio" class="nav-link" data-nav-link="bio">Bio</a>
+        <a href="#bio" class="nav-link" data-nav-link="bio">
+          <span data-lang="sv">Bio</span>
+          <span data-lang="en">Bio</span>
+        </a>
       </li>
       <li class="nav-item">
-        <a href="#music" class="nav-link" data-nav-link="music">Music</a>
+        <a href="#music" class="nav-link" data-nav-link="music">
+          <span data-lang="sv">Musik</span>
+          <span data-lang="en">Music</span>
+        </a>
       </li>
       <li class="nav-item">
-        <a href="#gigs" class="nav-link" data-nav-link="gigs">Gigs</a>
+        <a href="#gigs" class="nav-link" data-nav-link="gigs">
+          <span data-lang="sv">Spelningar</span>
+          <span data-lang="en">Gigs</span>
+        </a>
       </li>
       <li class="nav-item">
-        <a href="#contact" class="nav-link" data-nav-link="contact">Contact</a>
+        <a href="#contact" class="nav-link" data-nav-link="contact">
+          <span data-lang="sv">Kontakt</span>
+          <span data-lang="en">Contact</span>
+        </a>
+      </li>
+      <li class="nav-item nav-divider" aria-hidden="true"></li>
+      <li class="nav-item">
+        <LanguageSwitcher />
       </li>
     </ul>
   </div>
 </nav>
+
+<script>
+  import { $language } from '../stores/language';
+
+  const updateNav = (lang: string) => {
+    document.querySelectorAll('.nav [data-lang]').forEach((el) => {
+      if (el instanceof HTMLElement) {
+        el.style.display = el.dataset.lang === lang ? 'inline' : 'none';
+      }
+    });
+  };
+
+  updateNav($language.get());
+  $language.subscribe(updateNav);
+</script>
 
 <style>
   .nav {
@@ -90,10 +125,18 @@
     outline-offset: 2px;
   }
 
-  /* Active state - will be applied via JavaScript in next plan */
+  /* Active state - applied via smooth scroll navigation */
   .nav-link.active {
     color: var(--color-accent);
-    background: oklch(0.70 0.25 320 / 0.1);
+    background: oklch(0.65 0.25 280 / 0.1);
+  }
+
+  /* Vertical divider before language switcher */
+  .nav-divider {
+    width: 1px;
+    height: 24px;
+    background: var(--color-border);
+    margin: 0 var(--space-2);
   }
 
   /* Mobile responsive: horizontal scroll fallback */
