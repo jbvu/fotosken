@@ -10,29 +10,29 @@ See: .planning/PROJECT.md (updated 2026-02-05)
 ## Current Position
 
 Phase: 2 of 4 (Content Integration & Bilingual Setup)
-Plan: 2 of 5 in current phase
+Plan: 3 of 5 in current phase
 Status: In progress
-Last activity: 2026-02-06 — Completed 02-02-PLAN.md
+Last activity: 2026-02-06 — Completed 02-03-PLAN.md
 
-Progress: [████░░░░░░] 33%
+Progress: [████▓░░░░░] 39%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 6
-- Average duration: 2.2 min
-- Total execution time: 0.21 hours
+- Total plans completed: 7
+- Average duration: 2.0 min
+- Total execution time: 0.24 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01 Foundation & Layout | 4 | 10 min | 2.5 min |
-| 02 Content Integration & Bilingual Setup | 2 | 3 min | 1.5 min |
+| 02 Content Integration & Bilingual Setup | 3 | 4 min | 1.3 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-03 (2min), 01-04 (1min), 02-01 (1min), 02-02 (2min)
-- Trend: Consistent sub-3min execution
+- Last 5 plans: 01-04 (1min), 02-01 (1min), 02-02 (2min), 02-03 (1min)
+- Trend: Phase 2 averaging sub-2min execution
 
 *Updated after each plan completion*
 
@@ -67,6 +67,12 @@ Recent decisions affecting current work:
 - **NEW (02-02):** Content Collections use Astro 5 glob loader with JSON pattern
 - **NEW (02-02):** Bio text stored as array of paragraphs for flexible rendering
 - **NEW (02-02):** Member instruments defined bilingually at data layer (instrument.sv / instrument.en)
+- **NEW (02-03):** Hero image eager-loaded (loading="eager") as it is the LCP element
+- **NEW (02-03):** Band photo darkened with brightness(0.35) filter for text contrast
+- **NEW (02-03):** Astro Image component achieves 84% size reduction (2763kB → 446kB WebP)
+- **NEW (02-03):** data-lang attribute pattern for bilingual content switching
+- **NEW (02-03):** Language switcher uses text labels ("English"/"Svenska"), not flags, for accessibility
+- **NEW (02-03):** requestAnimationFrame preserves scroll position on language toggle
 
 ### Pending Todos
 
@@ -81,15 +87,15 @@ None yet.
 - ✅ COMPLETE: Phase 1 foundation and layout verified and complete (4/4 plans, 20/20 must-haves)
 
 **Phase 2 Readiness:**
-- ✅ RESOLVED: Image optimization pipeline — Astro Image component handles WebP/AVIF conversion at build time
-- Language switcher UX — Use text labels ("Svenska" / "English"), not flag icons, for accessibility
-- Nav.astro accent color reference — Currently references old hue (320), will update in plan 02-03
+- ✅ RESOLVED: Image optimization pipeline — Astro Image component handles WebP/AVIF conversion at build time (84% size reduction proven)
+- ✅ RESOLVED: Language switcher UX — Text labels implemented, scroll preservation working
+- ✅ RESOLVED: Nav.astro accent color reference — Updated to hue 280 in plan 02-03
 
 **Phase 3 Readiness:**
 - Spotify embed reliability — Test facade pattern thoroughly with multiple tracks/albums to validate playback behavior
 
 ## Session Continuity
 
-Last session: 2026-02-06T14:51:35Z
-Stopped at: Completed 02-02-PLAN.md
+Last session: 2026-02-06T15:56:38Z
+Stopped at: Completed 02-03-PLAN.md
 Resume file: None
