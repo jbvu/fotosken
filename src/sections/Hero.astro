@@ -1,15 +1,46 @@
 ---
-// Hero Section - Full viewport landing with band name and tagline
+// Hero Section - Full viewport landing with band photo background
+import { Image } from 'astro:assets';
+import bandPhoto from '../assets/band-photo.png';
 ---
 
 <section id="hero" class="hero">
+  <div class="hero-background">
+    <Image
+      src={bandPhoto}
+      alt=""
+      width={1920}
+      height={1080}
+      format="webp"
+      quality={80}
+      loading="eager"
+      decoding="async"
+      class="hero-image"
+    />
+  </div>
   <div class="hero-content">
     <h1 class="hero-title">Fotosken</h1>
     <p class="hero-tagline">
-      Svensk Indie Rock från Stockholm
+      <span data-lang="sv">Indie rock från Uppsala</span>
+      <span data-lang="en">Indie rock from Uppsala</span>
     </p>
   </div>
 </section>
+
+<script>
+  import { $language } from '../stores/language';
+
+  const updateHero = (lang: string) => {
+    document.querySelectorAll('#hero [data-lang]').forEach((el) => {
+      if (el instanceof HTMLElement) {
+        el.style.display = el.dataset.lang === lang ? 'inline' : 'none';
+      }
+    });
+  };
+
+  updateHero($language.get());
+  $language.subscribe(updateHero);
+</script>
 
 <style>
   .hero {
@@ -19,27 +50,28 @@
     justify-content: center;
     min-height: 100vh;      /* Fallback for older browsers */
     min-height: 100svh;     /* Small viewport height - prevents mobile cutoff */
-    background: var(--color-background);
     padding: var(--space-6);
     overflow: hidden;
   }
 
-  /* Subtle gradient background for depth */
-  .hero::before {
-    content: '';
+  /* Band photo background */
+  .hero-background {
     position: absolute;
     inset: 0;
-    background: radial-gradient(
-      circle at 50% 50%,
-      oklch(0.20 0.05 320 / 0.3) 0%,
-      transparent 60%
-    );
-    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.35); /* Darken significantly for text contrast */
   }
 
   .hero-content {
     position: relative;
-    z-index: 1;
+    z-index: 2;
     text-align: center;
     max-width: 1200px;
     width: 100%;
