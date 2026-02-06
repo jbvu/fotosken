@@ -10,28 +10,28 @@ See: .planning/PROJECT.md (updated 2026-02-05)
 ## Current Position
 
 Phase: 2 of 4 (Content Integration & Bilingual Setup)
-Plan: 3 of 5 in current phase
+Plan: 4 of 5 in current phase
 Status: In progress
-Last activity: 2026-02-06 — Completed 02-03-PLAN.md
+Last activity: 2026-02-06 — Completed 02-04-PLAN.md
 
-Progress: [████▓░░░░░] 39%
+Progress: [█████░░░░░] 44%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 7
+- Total plans completed: 8
 - Average duration: 2.0 min
-- Total execution time: 0.24 hours
+- Total execution time: 0.27 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01 Foundation & Layout | 4 | 10 min | 2.5 min |
-| 02 Content Integration & Bilingual Setup | 3 | 4 min | 1.3 min |
+| 02 Content Integration & Bilingual Setup | 4 | 7 min | 1.8 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-04 (1min), 02-01 (1min), 02-02 (2min), 02-03 (1min)
+- Last 5 plans: 02-01 (1min), 02-02 (2min), 02-03 (1min), 02-04 (3min)
 - Trend: Phase 2 averaging sub-2min execution
 
 *Updated after each plan completion*
@@ -73,6 +73,11 @@ Recent decisions affecting current work:
 - **NEW (02-03):** data-lang attribute pattern for bilingual content switching
 - **NEW (02-03):** Language switcher uses text labels ("English"/"Svenska"), not flags, for accessibility
 - **NEW (02-03):** requestAnimationFrame preserves scroll position on language toggle
+- **NEW (02-04):** Band photo uses lazy loading (below the fold) with format=webp and multiple widths
+- **NEW (02-04):** Member avatars use purple-to-gold gradient (matching accent palette)
+- **NEW (02-04):** Contact section: email only (no form), Instagram + Spotify social links
+- **NEW (02-04):** HTML lang attribute defaults to 'sv' and updates dynamically with language switch
+- **NEW (02-04):** MemberCard generates initials from first/last name for avatar text
 
 ### Pending Todos
 
@@ -96,6 +101,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-02-06T15:56:38Z
-Stopped at: Completed 02-03-PLAN.md
+Last session: 2026-02-06T14:58:43Z
+Stopped at: Completed 02-04-PLAN.md
 Resume file: None
