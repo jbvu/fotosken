@@ -18,6 +18,7 @@ import bandPhoto from '../assets/band-photo.png';
       class="hero-image"
     />
   </div>
+  <div class="hero-overlay" aria-hidden="true"></div>
   <div class="hero-content">
     <h1 class="hero-title">Fotosken</h1>
     <p class="hero-tagline">
@@ -52,6 +53,7 @@ import bandPhoto from '../assets/band-photo.png';
     min-height: 100svh;     /* Small viewport height - prevents mobile cutoff */
     padding: var(--space-6);
     overflow: hidden;
+    isolation: isolate;     /* Contain mix-blend-mode within hero */
   }
 
   /* Band photo background */
@@ -67,6 +69,16 @@ import bandPhoto from '../assets/band-photo.png';
     height: 100%;
     object-fit: cover;
     filter: brightness(0.35); /* Darken significantly for text contrast */
+  }
+
+  /* Mix-blend-mode overlay for visual depth */
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(135deg, oklch(0.65 0.25 280 / 0.15), transparent 60%);
+    mix-blend-mode: exclusion;
+    pointer-events: none;
   }
 
   .hero-content {
