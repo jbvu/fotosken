@@ -80,19 +80,21 @@ Plans:
   4. Site loads in under 3 seconds on 4G with all content and animations
   5. Site is live at fotosken.se with HTTPS enabled
   6. Site deploys automatically to Netlify from repository
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] TBD
+- [ ] 04-01-PLAN.md — Gigs section with hardcoded JSON data and bilingual empty state
+- [ ] 04-02-PLAN.md — GSAP ScrollTrigger animations with Lenis migration and mix-blend-mode
+- [ ] 04-03-PLAN.md — Netlify deployment config, build verification, and live deployment
 
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 → 2 → 3 → 4
+Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation & Layout | 4/4 | ✓ Complete | 2026-02-06 |
 | 2. Content Integration & Bilingual Setup | 5/5 | ✓ Complete | 2026-02-06 |
 | 3. Music Integration | 2/2 | ✓ Complete | 2026-02-07 |
-| 4. Polish, Performance & Deployment | 0/TBD | Not started | - |
+| 4. Polish, Performance & Deployment | 0/3 | Not started | - |
