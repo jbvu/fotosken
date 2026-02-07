@@ -1,0 +1,238 @@
+---
+export interface Props {
+  embedUrl: string;
+  posterImage?: string;
+  fallbackUrl: string;
+  title?: string;
+}
+
+const { embedUrl, posterImage, fallbackUrl, title = 'Spotify Player' } = Astro.props;
+---
+
+<div class="spotify-embed-wrapper">
+  <spotify-facade
+    data-embed-url={embedUrl}
+    data-poster-image={posterImage}
+    data-fallback-url={fallbackUrl}
+    data-title={title}
+  ></spotify-facade>
+
+  <noscript>
+    <div class="noscript-fallback">
+      <a href={fallbackUrl} class="fallback-link">
+        <span data-lang="sv">Lyssna på Spotify</span>
+        <span data-lang="en">Listen on Spotify</span>
+      </a>
+    </div>
+  </noscript>
+</div>
+
+<script>
+  class SpotifyFacade extends HTMLElement {
+    connectedCallback() {
+      const embedUrl = this.dataset.embedUrl!;
+      const posterImage = this.dataset.posterImage;
+      const fallbackUrl = this.dataset.fallbackUrl!;
+      const titleText = this.dataset.title || 'Spotify Player';
+
+      // Render facade
+      if (posterImage) {
+        // Render with poster image
+        this.innerHTML = `
+          <div class="facade-content">
+            <img src="${posterImage}" alt="Album artwork" class="facade-poster" />
+            <button class="facade-play-btn" aria-label="Load Spotify player">
+              <svg width="48" height="48" viewBox="0 0 48 48" fill="currentColor">
+                <path d="M16 10v28l22-14z"/>
+              </svg>
+            </button>
+          </div>
+        `;
+      } else {
+        // Render with gradient and music note
+        this.innerHTML = `
+          <div class="facade-content">
+            <div class="facade-gradient">
+              <svg width="48" height="48" viewBox="0 0 48 48" fill="white">
+                <path d="M36 4v28c0 3.31-2.69 6-6 6s-6-2.69-6-6 2.69-6 6-6c1.21 0 2.34.36 3.28.98V10l-16 4.8V34c0 3.31-2.69 6-6 6s-6-2.69-6-6 2.69-6 6-6c1.21 0 2.34.36 3.28.98V8l21.44-6V4z"/>
+              </svg>
+            </div>
+            <button class="facade-play-btn" aria-label="Load Spotify player">
+              <svg width="48" height="48" viewBox="0 0 48 48" fill="currentColor">
+                <path d="M16 10v28l22-14z"/>
+              </svg>
+            </button>
+          </div>
+        `;
+      }
+
+      // Warm connections on pointer hover
+      this.addEventListener(
+        'pointerover',
+        () => {
+          this.warmConnections();
+        },
+        { once: true }
+      );
+
+      // Load iframe on click
+      this.addEventListener(
+        'click',
+        () => {
+          this.loadEmbed(embedUrl, fallbackUrl, titleText);
+        },
+        { once: true }
+      );
+    }
+
+    warmConnections() {
+      const connections = ['https://open.spotify.com', 'https://p.scdn.co'];
+
+      connections.forEach((url) => {
+        const link = document.createElement('link');
+        link.rel = 'preconnect';
+        link.href = url;
+        document.head.appendChild(link);
+      });
+    }
+
+    loadEmbed(embedUrl: string, fallbackUrl: string, titleText: string) {
+      this.innerHTML = `
+        <iframe
+          src="${embedUrl}"
+          width="100%"
+          height="352"
+          frameborder="0"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy"
+          title="${titleText}"
+          style="border-radius:12px"
+        ></iframe>
+        <a href="${fallbackUrl}" class="fallback-link">
+          <span data-lang="sv">Lyssna på Spotify</span>
+          <span data-lang="en">Listen on Spotify</span>
+        </a>
+      `;
+    }
+  }
+
+  if (!customElements.get('spotify-facade')) {
+    customElements.define('spotify-facade', SpotifyFacade);
+  }
+</script>
+
+<style>
+  .spotify-embed-wrapper {
+    aspect-ratio: 352 / 352;
+    max-width: 100%;
+    margin: 0 auto;
+    position: relative;
+    background: var(--color-surface, oklch(0.15 0 0));
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  spotify-facade {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .facade-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    position: relative;
+  }
+
+  .facade-poster {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.7);
+  }
+
+  .facade-gradient {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, oklch(0.2 0.02 280), oklch(0.15 0 0));
+  }
+
+  .facade-gradient svg {
+    width: 48px;
+    height: 48px;
+    opacity: 0.6;
+    fill: white;
+  }
+
+  .facade-play-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(30, 215, 96, 0.9);
+    border: none;
+    border-radius: 50%;
+    width: 72px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+  }
+
+  .facade-play-btn:hover {
+    transform: translate(-50%, -50%) scale(1.1);
+    background: rgb(30, 215, 96);
+  }
+
+  .facade-play-btn:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 4px;
+  }
+
+  spotify-facade iframe {
+    width: 100%;
+    height: 352px;
+    border: none;
+  }
+
+  .noscript-fallback,
+  .fallback-link {
+    display: block;
+    text-align: center;
+    padding: var(--space-4);
+    color: var(--color-text-secondary);
+    text-decoration: underline;
+  }
+
+  .fallback-link {
+    margin-top: var(--space-2);
+  }
+
+  /* Bilingual toggle */
+  .fallback-link [data-lang] {
+    display: none;
+  }
+
+  .fallback-link [data-lang].active {
+    display: inline;
+  }
+
+  /* Mobile adjustments */
+  @media (max-width: 640px) {
+    .facade-play-btn {
+      width: 56px;
+      height: 56px;
+    }
+  }
+</style>
