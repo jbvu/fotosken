@@ -10,7 +10,7 @@ The Fotosken band website delivers in 4 phases: Foundation establishes the seman
 - Integer phases (1, 2, 3, 4): Planned milestone work
 
 - [x] **Phase 1: Foundation & Layout** - Semantic structure, dark theme, responsive navigation
-- [ ] **Phase 2: Content Integration & Bilingual Setup** - Images, bio, members, contact, language system
+- [x] **Phase 2: Content Integration & Bilingual Setup** - Images, bio, members, contact, language system
 - [ ] **Phase 3: Music Integration** - Performant Spotify embeds with lazy loading
 - [ ] **Phase 4: Polish, Performance & Deployment** - Gigs, animations, deployment to fotosken.se
 
@@ -48,11 +48,11 @@ Plans:
 **Plans**: 5 plans
 
 Plans:
-- [ ] 02-01-PLAN.md — Band photo asset and color palette evolution (purple/gold)
-- [ ] 02-02-PLAN.md — Language store, translations, and Content Collections
-- [ ] 02-03-PLAN.md — Hero background and bilingual navigation with language switcher
-- [ ] 02-04-PLAN.md — Bio section, member cards, and contact with social links
-- [ ] 02-05-PLAN.md — Human verification of Phase 2 success criteria
+- [x] 02-01-PLAN.md — Band photo asset and color palette evolution (purple/gold)
+- [x] 02-02-PLAN.md — Language store, translations, and Content Collections
+- [x] 02-03-PLAN.md — Hero background and bilingual navigation with language switcher
+- [x] 02-04-PLAN.md — Bio section, member cards, and contact with social links
+- [x] 02-05-PLAN.md — Human verification of Phase 2 success criteria
 
 ### Phase 3: Music Integration
 **Goal**: Visitors play Fotosken's music directly on the site without performance degradation
@@ -92,6 +92,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation & Layout | 4/4 | ✓ Complete | 2026-02-06 |
-| 2. Content Integration & Bilingual Setup | 0/5 | Not started | - |
+| 2. Content Integration & Bilingual Setup | 5/5 | ✓ Complete | 2026-02-06 |
 | 3. Music Integration | 0/TBD | Not started | - |
 | 4. Polish, Performance & Deployment | 0/TBD | Not started | - |
