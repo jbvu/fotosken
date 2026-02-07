@@ -9,19 +9,19 @@ See: .planning/PROJECT.md (updated 2026-02-05)
 
 ## Current Position
 
-Phase: 3 of 4 (Music Integration)
-Plan: 2 of 2 in current phase
-Status: Phase complete
-Last activity: 2026-02-07 — Completed 03-02-PLAN.md
+Phase: 4 of 4 (Polish, Performance & Deployment)
+Plan: 1 of 3 in current phase
+Status: In progress
+Last activity: 2026-02-07 — Completed 04-01-PLAN.md
 
-Progress: [████████░░] 73%
+Progress: [█████████░] 80%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 11
-- Average duration: 1.7 min
-- Total execution time: 0.32 hours
+- Total plans completed: 12
+- Average duration: 1.6 min
+- Total execution time: 0.35 hours
 
 **By Phase:**
 
@@ -30,9 +30,10 @@ Progress: [████████░░] 73%
 | 01 Foundation & Layout | 4 | 10 min | 2.5 min |
 | 02 Content Integration & Bilingual Setup | 5 | 8 min | 1.6 min |
 | 03 Music Integration | 2 | 3 min | 1.5 min |
+| 04 Polish, Performance & Deployment | 1 | 1.4 min | 1.4 min |
 
 **Recent Trend:**
-- Last 5 plans: 02-04 (3min), 02-05 (1min), 03-01 (1min), 03-02 (2min)
+- Last 5 plans: 02-05 (1min), 03-01 (1min), 03-02 (2min), 04-01 (1.4min)
 - Trend: Maintaining sub-2min average execution
 
 *Updated after each plan completion*
@@ -88,6 +89,9 @@ Recent decisions affecting current work:
 - **NEW (03-02):** SpotifyEmbed used without posterImage prop - uses built-in gradient+music-note fallback
 - **NEW (03-02):** Music section follows Bio.astro bilingual pattern for consistency
 - **NEW (03-02):** Hardcoded Spotify URLs (embedUrl/profileUrl) follow same pattern as hardcoded gig data
+- **NEW (04-01):** Gig data structure: id (slug), date (YYYY-MM-DD), venue, city, isoDate (ISO 8601 with timezone)
+- **NEW (04-01):** Date filtering at build time using isoDate comparison for upcoming shows
+- **NEW (04-01):** Bilingual date formatting with toLocaleDateString (sv-SE/en-US locales)
 
 ### Pending Todos
 
@@ -107,13 +111,14 @@ None yet.
 - ✅ Music section integration complete with bilingual content (plan 03-02)
 - ✅ Human verification confirmed: correct artist, full playback, responsive design
 
-**Phase 4 Readiness:**
-- All core sections complete (Hero, Bio, Music, Gigs, Contact)
+**Phase 4 Progress:**
+- ✅ COMPLETE: Gigs section with bilingual support (plan 04-01)
+- All core content sections now complete (Hero, Bio, Music, Gigs, Contact)
 - All bilingual functionality working (language toggle across all sections)
-- Ready to proceed to deployment and polish phase
+- Ready for performance optimization and deployment configuration
 
 ## Session Continuity
 
-Last session: 2026-02-07T08:45:29Z
-Stopped at: Completed 03-02-PLAN.md (Phase 3 complete)
+Last session: 2026-02-07T09:23:20Z
+Stopped at: Completed 04-01-PLAN.md
 Resume file: None
