@@ -1,20 +1,29 @@
 ---
-// Music Section - Discography and streaming links
+import SpotifyEmbed from '../components/SpotifyEmbed.astro';
+
+// Spotify embed data
+const spotifyEmbedUrl = 'https://open.spotify.com/embed/artist/4hubOFamo0UMaMpPyrBBiT?utm_source=generator&theme=0';
+const spotifyProfileUrl = 'https://open.spotify.com/artist/4hubOFamo0UMaMpPyrBBiT';
 ---
 
 <section id="music" class="section">
   <div class="section-container">
-    <h2 class="section-title">Music</h2>
-    <div class="section-content">
-      <p>
-        Utforska Fotoskens diskografi med singlar och album som spänner över bandets musikaliska resa.
-        Från tidiga experiment till senaste släppen hittar du vår musik på alla större streamingplattformar.
-      </p>
-      <p>
-        Vår musik kombinerar drivna gitarriff med melodiska hooks och svenska texter som berättar
-        historier om vardagsliv, längtan och hopp. Lyssna på Spotify, Apple Music, eller din
-        favoritstreamingtjänst.
-      </p>
+    <h2 class="section-title">
+      <span data-lang="sv">Musik</span>
+      <span data-lang="en">Music</span>
+    </h2>
+
+    <div class="music-intro">
+      <p data-lang="sv">Lyssna på Fotoskens musik direkt här.</p>
+      <p data-lang="en">Listen to Fotosken's music right here.</p>
+    </div>
+
+    <div class="music-player">
+      <SpotifyEmbed
+        embedUrl={spotifyEmbedUrl}
+        fallbackUrl={spotifyProfileUrl}
+        title="Fotosken on Spotify"
+      />
     </div>
   </div>
 </section>
@@ -27,45 +36,103 @@
   }
 
   .section-container {
-    max-width: 800px;
+    max-width: 1000px;
     margin: 0 auto;
   }
 
   .section-title {
     font-size: clamp(2rem, 5vw, 3rem);
     color: var(--color-text);
-    margin-bottom: var(--space-8);
+    margin-bottom: var(--space-12);
     text-align: center;
   }
 
-  .section-content {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-6);
+  .music-intro {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto var(--space-8);
   }
 
-  .section-content p {
+  .music-intro p {
     font-size: var(--font-size-lg);
     color: var(--color-text-secondary);
     line-height: var(--line-height-relaxed);
+    margin: 0;
+  }
+
+  .music-player {
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  /* Bilingual toggle */
+  [data-lang] {
+    display: none;
+  }
+
+  [data-lang].active {
+    display: block;
+  }
+
+  .section-title [data-lang],
+  .music-intro [data-lang] {
+    display: none;
+  }
+
+  .section-title [data-lang].active,
+  .music-intro [data-lang].active {
+    display: inline;
   }
 
   /* Mobile adjustments */
-  @media (max-width: 640px) {
+  @media (max-width: 768px) {
     .section {
       padding: var(--space-12) var(--space-4);
     }
 
     .section-title {
+      margin-bottom: var(--space-8);
+    }
+
+    .music-intro {
       margin-bottom: var(--space-6);
     }
 
-    .section-content {
-      gap: var(--space-4);
+    .music-intro p {
+      font-size: var(--font-size-base);
     }
 
-    .section-content p {
-      font-size: var(--font-size-base);
+    .music-player {
+      max-width: 100%;
     }
   }
 </style>
+
+<script>
+  import { $language } from '../stores/language';
+
+  // Toggle language-specific elements
+  function updateMusicLanguage(lang: 'sv' | 'en') {
+    const musicSection = document.querySelector('#music');
+    if (!musicSection) return;
+
+    // Update all data-lang elements
+    const langElements = musicSection.querySelectorAll('[data-lang]');
+    langElements.forEach((el) => {
+      const elLang = el.getAttribute('data-lang');
+      if (elLang === lang) {
+        el.classList.add('active');
+      } else {
+        el.classList.remove('active');
+      }
+    });
+  }
+
+  // Subscribe to language changes
+  $language.subscribe((lang) => {
+    updateMusicLanguage(lang);
+  });
+
+  // Initialize on load
+  updateMusicLanguage($language.get());
+</script>

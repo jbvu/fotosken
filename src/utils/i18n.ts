@@ -59,6 +59,24 @@ export const translations = {
       en: 'Email',
     },
   },
+  music: {
+    title: {
+      sv: 'Musik',
+      en: 'Music',
+    },
+    intro: {
+      sv: 'Lyssna på Fotoskens musik direkt här.',
+      en: "Listen to Fotosken's music right here.",
+    },
+    play_label: {
+      sv: 'Ladda Spotify-spelaren',
+      en: 'Load Spotify player',
+    },
+    fallback: {
+      sv: 'Lyssna på Spotify',
+      en: 'Listen on Spotify',
+    },
+  },
   language: {
     switch: {
       sv: 'English', // Shows "English" when in Swedish mode
