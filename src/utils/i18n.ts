@@ -77,6 +77,16 @@ export const translations = {
       en: 'Listen on Spotify',
     },
   },
+  gigs: {
+    title: {
+      sv: 'Spelningar',
+      en: 'Gigs',
+    },
+    empty: {
+      sv: 'Inga kommande spelningar just nu — kontakta oss for att boka!',
+      en: 'No upcoming shows right now — contact us to book!',
+    },
+  },
   language: {
     switch: {
       sv: 'English', // Shows "English" when in Swedish mode

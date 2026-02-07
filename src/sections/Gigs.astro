@@ -1,21 +1,52 @@
 ---
-// Gigs Section - Upcoming concerts and past shows
+import gigsData from '../data/gigs.json';
+
+// Filter for upcoming gigs (future dates only)
+const now = new Date();
+const upcomingGigs = gigsData.gigs
+  .filter((gig) => new Date(gig.isoDate) > now)
+  .sort((a, b) => new Date(a.isoDate).getTime() - new Date(b.isoDate).getTime());
+
+// Format date helper for readability
+function formatDate(isoDate: string, locale: 'sv-SE' | 'en-US'): string {
+  const date = new Date(isoDate);
+  return date.toLocaleDateString(locale, {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
+}
 ---
 
 <section id="gigs" class="section">
   <div class="section-container">
-    <h2 class="section-title">Gigs</h2>
-    <div class="section-content">
-      <p>
-        Fotosken spelar regelbundet på klubbar och festivaler runt om i Stockholm och Sverige.
-        Våra liveframträdanden är kända för sin energi och närvaro, där vi skapar en direkt
-        kontakt med publiken.
+    <h2 class="section-title">
+      <span data-lang="sv">Spelningar</span>
+      <span data-lang="en">Gigs</span>
+    </h2>
+
+    {upcomingGigs.length > 0 ? (
+      <ul class="gigs-list">
+        {upcomingGigs.map((gig) => (
+          <li class="gig-item">
+            <time datetime={gig.isoDate} class="gig-date">
+              <span data-lang="sv">{formatDate(gig.isoDate, 'sv-SE')}</span>
+              <span data-lang="en">{formatDate(gig.isoDate, 'en-US')}</span>
+            </time>
+            <div class="gig-details">
+              <span class="gig-venue">{gig.venue}</span>
+              <span class="gig-separator">•</span>
+              <span class="gig-city">{gig.city}</span>
+            </div>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="empty-state">
+        <span data-lang="sv">Inga kommande spelningar just nu — kontakta oss for att boka!</span>
+        <span data-lang="en">No upcoming shows right now — contact us to book!</span>
       </p>
-      <p>
-        Håll utkik efter kommande spelningar nedan. Vi uppdaterar kontinuerligt med nya datum
-        och platser. Följ oss på sociala medier för senaste nytt om turnéer och specialgig.
-      </p>
-    </div>
+    )}
   </div>
 </section>
 
@@ -34,20 +65,81 @@
   .section-title {
     font-size: clamp(2rem, 5vw, 3rem);
     color: var(--color-text);
-    margin-bottom: var(--space-8);
+    margin-bottom: var(--space-12);
     text-align: center;
   }
 
-  .section-content {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-6);
+  .gigs-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
   }
 
-  .section-content p {
+  .gig-item {
+    padding: var(--space-6) 0;
+    border-bottom: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .gig-item:last-child {
+    border-bottom: none;
+  }
+
+  .gig-date {
+    font-size: var(--font-size-lg);
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+
+  .gig-details {
+    font-size: var(--font-size-base);
+    color: var(--color-text-secondary);
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .gig-venue {
+    font-weight: 500;
+    color: var(--color-text);
+  }
+
+  .gig-separator {
+    color: var(--color-text-muted);
+  }
+
+  .empty-state {
+    text-align: center;
     font-size: var(--font-size-lg);
     color: var(--color-text-secondary);
+    padding: var(--space-12);
     line-height: var(--line-height-relaxed);
+  }
+
+  /* Bilingual toggle */
+  [data-lang] {
+    display: none;
+  }
+
+  [data-lang].active {
+    display: block;
+  }
+
+  .section-title [data-lang],
+  .gig-date [data-lang],
+  .empty-state [data-lang] {
+    display: none;
+  }
+
+  .section-title [data-lang].active,
+  .empty-state [data-lang].active {
+    display: inline;
+  }
+
+  .gig-date [data-lang].active {
+    display: inline;
   }
 
   /* Mobile adjustments */
@@ -57,15 +149,55 @@
     }
 
     .section-title {
-      margin-bottom: var(--space-6);
+      margin-bottom: var(--space-8);
     }
 
-    .section-content {
-      gap: var(--space-4);
+    .gig-item {
+      padding: var(--space-4) 0;
+      gap: var(--space-1);
     }
 
-    .section-content p {
+    .gig-date {
       font-size: var(--font-size-base);
+    }
+
+    .gig-details {
+      font-size: var(--font-size-sm);
+      flex-wrap: wrap;
+    }
+
+    .empty-state {
+      font-size: var(--font-size-base);
+      padding: var(--space-8);
     }
   }
 </style>
+
+<script>
+  import { $language } from '../stores/language';
+
+  // Toggle language-specific elements
+  function updateGigsLanguage(lang: 'sv' | 'en') {
+    const gigsSection = document.querySelector('#gigs');
+    if (!gigsSection) return;
+
+    // Update all data-lang elements
+    const langElements = gigsSection.querySelectorAll('[data-lang]');
+    langElements.forEach((el) => {
+      const elLang = el.getAttribute('data-lang');
+      if (elLang === lang) {
+        el.classList.add('active');
+      } else {
+        el.classList.remove('active');
+      }
+    });
+  }
+
+  // Subscribe to language changes
+  $language.subscribe((lang) => {
+    updateGigsLanguage(lang);
+  });
+
+  // Initialize on load
+  updateGigsLanguage($language.get());
+</script>
