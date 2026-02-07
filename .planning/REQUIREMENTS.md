@@ -137,9 +137,9 @@
 | IMG-01 | Phase 2 | Pending |
 | IMG-02 | Phase 2 | Pending |
 | IMG-03 | Phase 2 | Pending |
-| MUSIC-01 | Phase 3 | Pending |
-| MUSIC-02 | Phase 3 | Pending |
-| MUSIC-03 | Phase 3 | Pending |
+| MUSIC-01 | Phase 3 | Complete |
+| MUSIC-02 | Phase 3 | Complete |
+| MUSIC-03 | Phase 3 | Complete |
 | GIGS-01 | Phase 4 | Pending |
 | GIGS-02 | Phase 4 | Pending |
 | GIGS-03 | Phase 4 | Pending |

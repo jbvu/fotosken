@@ -5,7 +5,7 @@
 See: .planning/PROJECT.md (updated 2026-02-05)
 
 **Core value:** Visitors instantly feel the band's identity and can take action — listen, book, or show up to a gig.
-**Current focus:** Phase 3: Music Integration
+**Current focus:** Phase 4: Polish, Performance & Deployment
 
 ## Current Position
 

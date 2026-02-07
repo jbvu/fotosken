@@ -11,7 +11,7 @@ The Fotosken band website delivers in 4 phases: Foundation establishes the seman
 
 - [x] **Phase 1: Foundation & Layout** - Semantic structure, dark theme, responsive navigation
 - [x] **Phase 2: Content Integration & Bilingual Setup** - Images, bio, members, contact, language system
-- [ ] **Phase 3: Music Integration** - Performant Spotify embeds with lazy loading
+- [x] **Phase 3: Music Integration** - Performant Spotify embeds with lazy loading
 - [ ] **Phase 4: Polish, Performance & Deployment** - Gigs, animations, deployment to fotosken.se
 
 ## Phase Details
@@ -66,8 +66,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 03-01-PLAN.md — SpotifyEmbed facade component with lazy-loaded iframe
-- [ ] 03-02-PLAN.md — Music section integration with bilingual content and human verification
+- [x] 03-01-PLAN.md — SpotifyEmbed facade component with lazy-loaded iframe
+- [x] 03-02-PLAN.md — Music section integration with bilingual content and human verification
 
 ### Phase 4: Polish, Performance & Deployment
 **Goal**: Site is live at fotosken.se with gig calendar, smooth animations, and validated performance
@@ -94,5 +94,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 |-------|----------------|--------|-----------|
 | 1. Foundation & Layout | 4/4 | ✓ Complete | 2026-02-06 |
 | 2. Content Integration & Bilingual Setup | 5/5 | ✓ Complete | 2026-02-06 |
-| 3. Music Integration | 0/2 | In Progress | - |
+| 3. Music Integration | 2/2 | ✓ Complete | 2026-02-07 |
 | 4. Polish, Performance & Deployment | 0/TBD | Not started | - |
