@@ -10,18 +10,18 @@ See: .planning/PROJECT.md (updated 2026-02-05)
 ## Current Position
 
 Phase: 4 of 4 (Polish, Performance & Deployment)
-Plan: 1 of 3 in current phase
+Plan: 2 of 3 in current phase
 Status: In progress
-Last activity: 2026-02-07 — Completed 04-01-PLAN.md
+Last activity: 2026-02-07 — Completed 04-02-PLAN.md
 
-Progress: [█████████░] 80%
+Progress: [█████████░] 87%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 12
-- Average duration: 1.6 min
-- Total execution time: 0.35 hours
+- Total plans completed: 13
+- Average duration: 1.7 min
+- Total execution time: 0.38 hours
 
 **By Phase:**
 
@@ -30,11 +30,11 @@ Progress: [█████████░] 80%
 | 01 Foundation & Layout | 4 | 10 min | 2.5 min |
 | 02 Content Integration & Bilingual Setup | 5 | 8 min | 1.6 min |
 | 03 Music Integration | 2 | 3 min | 1.5 min |
-| 04 Polish, Performance & Deployment | 1 | 1.4 min | 1.4 min |
+| 04 Polish, Performance & Deployment | 2 | 3.7 min | 1.9 min |
 
 **Recent Trend:**
-- Last 5 plans: 02-05 (1min), 03-01 (1min), 03-02 (2min), 04-01 (1.4min)
-- Trend: Maintaining sub-2min average execution
+- Last 5 plans: 03-01 (1min), 03-02 (2min), 04-01 (1.4min), 04-02 (2.3min)
+- Trend: Maintaining sub-2.5min average execution
 
 *Updated after each plan completion*
 
@@ -92,6 +92,11 @@ Recent decisions affecting current work:
 - **NEW (04-01):** Gig data structure: id (slug), date (YYYY-MM-DD), venue, city, isoDate (ISO 8601 with timezone)
 - **NEW (04-01):** Date filtering at build time using isoDate comparison for upcoming shows
 - **NEW (04-01):** Bilingual date formatting with toLocaleDateString (sv-SE/en-US locales)
+- **NEW (04-02):** GSAP ScrollTrigger integrated with Lenis via ticker (no standalone RAF loop)
+- **NEW (04-02):** gsap.context() for animation lifecycle management and cleanup
+- **NEW (04-02):** gsap.matchMedia() for prefers-reduced-motion accessibility (full animations vs fade-only)
+- **NEW (04-02):** Mix-blend-mode: exclusion on hero overlay with isolation: isolate containment
+- **NEW (04-02):** Section reveal animations trigger at 80% viewport (opacity + y transform)
 
 ### Pending Todos
 
@@ -113,12 +118,15 @@ None yet.
 
 **Phase 4 Progress:**
 - ✅ COMPLETE: Gigs section with bilingual support (plan 04-01)
-- All core content sections now complete (Hero, Bio, Music, Gigs, Contact)
-- All bilingual functionality working (language toggle across all sections)
+- ✅ COMPLETE: GSAP scroll animations with accessibility support (plan 04-02)
+- All core content sections complete with scroll-triggered animations
+- GSAP + Lenis integrated via ticker for unified animation loop
+- Mix-blend-mode visual effects on hero section
+- Prefers-reduced-motion support via gsap.matchMedia()
 - Ready for performance optimization and deployment configuration
 
 ## Session Continuity
 
-Last session: 2026-02-07T09:23:20Z
-Stopped at: Completed 04-01-PLAN.md
+Last session: 2026-02-07T10:24:53Z
+Stopped at: Completed 04-02-PLAN.md
 Resume file: None
