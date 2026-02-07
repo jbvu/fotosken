@@ -63,10 +63,11 @@ Plans:
   2. Spotify player loads and is fully interactive (full playback, not just 30-second previews) when visitor reaches Music section
   3. If Spotify embed fails to load, visitor sees fallback link to band's Spotify profile
   4. Page loads in under 3 seconds despite Spotify embed presence (lazy loading prevents blocking)
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] TBD
+- [ ] 03-01-PLAN.md — SpotifyEmbed facade component with lazy-loaded iframe
+- [ ] 03-02-PLAN.md — Music section integration with bilingual content and human verification
 
 ### Phase 4: Polish, Performance & Deployment
 **Goal**: Site is live at fotosken.se with gig calendar, smooth animations, and validated performance
@@ -93,5 +94,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 |-------|----------------|--------|-----------|
 | 1. Foundation & Layout | 4/4 | ✓ Complete | 2026-02-06 |
 | 2. Content Integration & Bilingual Setup | 5/5 | ✓ Complete | 2026-02-06 |
-| 3. Music Integration | 0/TBD | Not started | - |
+| 3. Music Integration | 0/2 | In Progress | - |
 | 4. Polish, Performance & Deployment | 0/TBD | Not started | - |
