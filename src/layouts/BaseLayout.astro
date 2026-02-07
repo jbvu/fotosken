@@ -30,9 +30,12 @@ const { title, description = 'Fotosken - Dark rock band from Sweden' } = Astro.p
 </style>
 
 <script>
-  import '../scripts/lenis.js';
+  import { initScrollAnimations } from '../scripts/animations';
   import '../scripts/navigation.js';
   import { $language } from '../stores/language';
+
+  // Initialize scroll animations with GSAP + Lenis
+  initScrollAnimations();
 
   // Update HTML lang attribute dynamically
   $language.subscribe((lang) => {
